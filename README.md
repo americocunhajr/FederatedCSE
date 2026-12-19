@@ -232,6 +232,7 @@ FederatedCSE/
 ├── SOURCES_NOT_REDISTRIBUTED.json
 ├── RELEASE_MANIFEST.json         # every file with SHA-256
 ├── CURATOR_REVIEW_FORM.md
+├── index.html, .nojekyll         # GitHub Pages entry point (opens docs/)
 │
 ├── code/
 │   ├── verify_release.py         # one command for the whole paper
