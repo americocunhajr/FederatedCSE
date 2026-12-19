@@ -1,13 +1,13 @@
 {
- "release": "supplement for manuscript v40",
+ "release": "supplement for manuscript v41",
  "profile": "0.8.0",
  "interface": "0.6.0",
  "querySet": "cq-v0.6",
  "files": [
   {
    "path": "CITATION.cff",
-   "sha256": "fa3c76e71a12661c2b42d9b87c23ea40717430a37ed2ddc15fef8430fb4a082c",
-   "bytes": 801
+   "sha256": "749d24ec69f83176476e8f664dd49b156268f9bd7e60d53a9d26a8625e0691a2",
+   "bytes": 813
   },
   {
    "path": "CURATOR_REVIEW_FORM.md",
@@ -21,13 +21,13 @@
   },
   {
    "path": "LICENSE-CC-BY-4.0.md",
-   "sha256": "ded4b8a989045ed4f0ca86aa5f95817778b05cf4b51f21daf072d1ec765afef3",
-   "bytes": 582
+   "sha256": "f748227cd2b4f905347e0e3ea7d3d6fbb09f2968af88d380b7cc3630c953772a",
+   "bytes": 594
   },
   {
    "path": "README.md",
-   "sha256": "5b9044f3c6246b3e627d29c824a87540641be53f9e0d086eafdba98df4ff2d4d",
-   "bytes": 19937
+   "sha256": "b49df896be1435de90bb8be2f60926f6a498e1a7ea57aed0bd67c5a14e09c76c",
+   "bytes": 20518
   },
   {
    "path": "SOURCES_NOT_REDISTRIBUTED.json",
@@ -36,8 +36,8 @@
   },
   {
    "path": "THIRD_PARTY.md",
-   "sha256": "ff5eb555d96d6ec951a4e296e73981b5e5933cb6cc88f2f14593207f68f2bba7",
-   "bytes": 3509
+   "sha256": "29e53a286709119d8f3258907859b563e95c02d89fc83d2eba347a8d86e3b208",
+   "bytes": 5796
   },
   {
    "path": "code/CHANGELOG_PROFILE.md",
@@ -101,8 +101,8 @@
   },
   {
    "path": "code/check_manuscript.py",
-   "sha256": "fbebc1d8db692f0ce2b4767e4f01259c43edd68894f52f8dcbba6a50441e76d0",
-   "bytes": 27620
+   "sha256": "38e3d7a4bac6e2b9d25c30e1ca4d36142f22d8ac0f80ccb1036c7fc79886c75c",
+   "bytes": 28581
   },
   {
    "path": "code/check_optimade_backend.py",
@@ -1346,8 +1346,8 @@
   },
   {
    "path": "code/tables.py",
-   "sha256": "a42b475957bb2031fd51fec2ff96e26b5a276fcc6a5cd94ff14a5b1a4c80f85a",
-   "bytes": 13281
+   "sha256": "22b402e560d6a6f09a15d6dd83aa3abb52a0f97904b8fecf297b9a407373f6c7",
+   "bytes": 14638
   },
   {
    "path": "code/templates/esm_evidence_sheet.json",
@@ -1626,23 +1626,23 @@
   },
   {
    "path": "manuscript/tables/tab_capabilities.tex",
-   "sha256": "b7fe556345cb708706627dfd543449cf37b64394806a54b9333304e27ac07386",
-   "bytes": 1928
+   "sha256": "42e52d69a860a9f3d74ae4caa01823a895d1bd101691c4af2a84022e3ff1df4e",
+   "bytes": 2436
   },
   {
    "path": "manuscript/tables/tab_pilot.tex",
-   "sha256": "f0077ebcca4873d88ca6bac8a590cbba79df88fe743dc1f3206c8894a99e614c",
-   "bytes": 1529
+   "sha256": "35c3ec3c66c1e8dc9fc4d69f5a4a65fa6c22ef4175989cc6144017e4f40ab49c",
+   "bytes": 1679
   },
   {
    "path": "manuscript/tables/tab_queries.tex",
-   "sha256": "317e367d19376198ae52597a28b0b5fecf30a5baf7cda336a18c5ce56e08322d",
-   "bytes": 1769
+   "sha256": "c785bf267d4f665a8416394952e498f827c520c294c3a25b5d2526c5070a8811",
+   "bytes": 2554
   },
   {
    "path": "manuscript/tables/tab_reuse.tex",
-   "sha256": "c605b4fa6aeeaebf03782201bbacd4bae873c2e2de6cee135893d635f0807829",
-   "bytes": 2175
+   "sha256": "26348a87b1554d9d307167d522f8d7de8c4ce78d66b62fcff6b9d4ee3c9c4d42",
+   "bytes": 2741
   },
   {
    "path": "manuscript/topopt_v0.6.jsonld",

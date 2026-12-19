@@ -278,6 +278,19 @@ def prose(tex):
     return t
 
 
+def close(a, b, rtol=1e-9, atol=1e-12):
+    """Recursive comparison with a relative tolerance for floats; exact for everything else."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(close(a[k], b[k], rtol, atol) for k in a)
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(close(x, y, rtol, atol) for x, y in zip(a, b))
+    if isinstance(a, bool) or isinstance(b, bool):
+        return a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return abs(a - b) <= atol + rtol * max(abs(a), abs(b))
+    return a == b
+
+
 def number_tokens(text):
     """Numbers not glued to letters (CQ7, Q4, v2, X3, L_2 are identifiers)."""
     toks = []
@@ -301,8 +314,12 @@ def main():
             json.dumps(rebuilt, indent=1, default=str), encoding="utf-8")
         bad = [k for k in committed if k not in rebuilt or (committed[k]["text"] != rebuilt[k]["text"]
                and committed[k]["text"] is not None)]
+        # v41: values that are recorded but not printed are compared to a relative tolerance of
+        # 1e-9, so that last-bit differences between machines (BLAS, CPU) do not fail the check;
+        # printed numbers above are still compared exactly as text.
         bad += [k for k in committed if committed[k]["text"] is None and k in rebuilt
-                and json.dumps(committed[k]["value"], default=str) != json.dumps(rebuilt[k]["value"], default=str)
+                and not close(json.loads(json.dumps(committed[k]["value"], default=str)),
+                              json.loads(json.dumps(rebuilt[k]["value"], default=str)))
                 and not k.startswith("tests.")]
         for k in bad:
             print(f"  FAIL  {k}: published {committed[k]['text'] or committed[k]['value']!r}, "

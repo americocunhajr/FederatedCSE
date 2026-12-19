@@ -1,15 +1,15 @@
 \begin{table}[!t]
-\TBL{\caption{What related specifications provide, as established by the inspected texts. N, native term; E, representable through the specification's extension mechanism; D, required as documentation by a process standard; R, required by the specification proposed here; Q, exercised by an executable search request; a dash means that the inspected text does not establish the capability, not that it cannot be represented, for instance by combining specifications. Sources: PROV-O \citep{W3C2013}, WRROC \citep{Leo2024}, Croissant \citep{Croissant11}, FAIR4ML \citep{FAIR4ML2024}, EngMeta \citep{Schembera2020EngMeta}, MODA/OSMO \citep{CEN2018MODA}, NASA-STD-7009B \citep{NASA7009B}, OPTIMADE \citep{Evans2024}}\label{tab:capabilities}}{%
-\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.08}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}Xccccccccc@{}}\toprule
-\TCH{Capability} & \rotatebox{90}{\TCH{PROV-O}} & \rotatebox{90}{\TCH{WRROC}} & \rotatebox{90}{\TCH{Croissant}} & \rotatebox{90}{\TCH{FAIR4ML}} & \rotatebox{90}{\TCH{EngMeta}} & \rotatebox{90}{\TCH{MODA/OSMO}} & \rotatebox{90}{\TCH{NASA 7009B}} & \rotatebox{90}{\TCH{OPTIMADE}} & \rotatebox{90}{\TCH{This profile}}\\\midrule
-Physical regime (typed parameters, units, ranges) & E & E & E & E & N & N & D & E & R, Q\\
-Numerical and experimental fidelity & E & E & E & -- & N & N & D & E & R, Q\\
-Training-data lineage of trained models & N & N & -- & N & E & -- & D & -- & R, Q\\
-Evaluation and benchmark lineage & N & N & -- & N & -- & -- & D & -- & R, Q\\
-Regime-specific validation evidence & -- & E & -- & E & -- & -- & D & -- & R, Q\\
-Explicit unknowns in records and answers & -- & -- & -- & -- & -- & -- & -- & N & R, Q\\
-Task-specific discovery queries & E & E & -- & -- & -- & -- & -- & N & Q\\
-Cross-provider resolution & -- & -- & -- & -- & -- & -- & -- & N & Q\\
+\TBL{\caption{What related specifications provide, as established by the inspected texts: \gfull\ native term; \ghalf\ representable through the specification's extension mechanism; \gdoc\ required as documentation by a process standard; \gnone\ not established by the inspected text, which does not mean that the capability cannot be represented, for instance by combining specifications. In the last column, \gfull\ marks an element required by the specification proposed here and \gquery\ a capability exercised by an executable search request. Sources: PROV-O \citep{W3C2013}, WRROC \citep{Leo2024}, Croissant \citep{Croissant11}, FAIR4ML \citep{FAIR4ML2024}, EngMeta \citep{Schembera2020EngMeta}, MODA/OSMO \citep{CEN2018MODA}, NASA-STD-7009B \citep{NASA7009B}, OPTIMADE \citep{Evans2024}}\label{tab:capabilities}}{%
+\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.25}\rowcolors{2}{}{DCEZebra}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xcccccccc>{\columncolor{DCEInfoBg}}c}\toprule
+\TCH{Capability} & \rotatebox{90}{\TCH{PROV-O}} & \rotatebox{90}{\TCH{WRROC}} & \rotatebox{90}{\TCH{Croissant}} & \rotatebox{90}{\TCH{FAIR4ML}} & \rotatebox{90}{\TCH{EngMeta}} & \rotatebox{90}{\TCH{MODA/OSMO}} & \rotatebox{90}{\TCH{NASA 7009B}} & \rotatebox{90}{\TCH{OPTIMADE}} & \rotatebox{90}{\TCH{\textcolor{DCEBlue}{This profile}}}\\\midrule
+Physical regime (typed parameters, units, ranges) & \ghalf & \ghalf & \ghalf & \ghalf & \gfull & \gfull & \gdoc & \ghalf & \gfull\,\gquery\\
+Numerical and experimental fidelity & \ghalf & \ghalf & \ghalf & \gnone & \gfull & \gfull & \gdoc & \ghalf & \gfull\,\gquery\\
+Training-data lineage of trained models & \gfull & \gfull & \gnone & \gfull & \ghalf & \gnone & \gdoc & \gnone & \gfull\,\gquery\\
+Evaluation and benchmark lineage & \gfull & \gfull & \gnone & \gfull & \gnone & \gnone & \gdoc & \gnone & \gfull\,\gquery\\
+Regime-specific validation evidence & \gnone & \ghalf & \gnone & \ghalf & \gnone & \gnone & \gdoc & \gnone & \gfull\,\gquery\\
+Explicit unknowns in records and answers & \gnone & \gnone & \gnone & \gnone & \gnone & \gnone & \gnone & \gfull & \gfull\,\gquery\\
+Task-specific discovery queries & \ghalf & \ghalf & \gnone & \gnone & \gnone & \gnone & \gnone & \gfull & \gquery\\
+Cross-provider resolution & \gnone & \gnone & \gnone & \gnone & \gnone & \gnone & \gnone & \gfull & \gquery\\
 \botrule\end{tabularx}}
 \end{table}

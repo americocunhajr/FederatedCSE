@@ -21,7 +21,7 @@
 - [Third-Party Data](#third-party-data)
 - [Scope and Limitations](#scope-and-limitations)
 - [Authors](#authors)
-- [Citing FedCSE](#citing-fedcse)
+- [Citing FederatedCSE](#citing-federatedcse)
 - [License](#license)
 - [Institutional support](#institutional-support)
 - [Funding](#funding)
@@ -94,7 +94,7 @@ match / non-match / indeterminate, each with its reason
 | BistableX | Laboratory | Experimental component of release v1.0.0 (piezoelectric bistable harvester) |
 | Wiener–Hammerstein | Laboratory | Benchmark measurement of a nonlinear electronic circuit |
 | ESM | Field monitoring | One processed strong-motion acceleration record (event IT-2012-0008, station NVL) |
-| Real Vibrations | Field monitoring | Record rv-000145, hood acceleration of an idling car (signal not retrieved) |
+| Real Vibrations | Field monitoring | Record rv-000145, hood acceleration of an idling car (public record pages only; signal not downloaded) |
 
 All six records state data origin and system; the recurring gaps concern quantified uncertainty for the reuse task, persistent identifiers for the audited unit and reuse terms. The profile turns each gap into an explicit, queryable field.
 
@@ -134,8 +134,8 @@ Python 3.11 or later is required (the results were produced with Python 3.13).
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/americocunhajr/FedCSE.git
-   cd FedCSE
+   git clone https://github.com/americocunhajr/FederatedCSE.git
+   cd FederatedCSE
    ```
 2. Create a virtual environment and install the exact versions used for the paper:
    ```bash
@@ -220,7 +220,7 @@ The paper's LaTeX source is not part of this repository. `check_manuscript.py` t
 ### Repository Structure
 
 ```text
-FedCSE/
+FederatedCSE/
 │
 ├── README.md                     # this document
 ├── LICENSE                       # MIT licence (code)
@@ -281,7 +281,7 @@ Third-party material is redistributed only where its stated terms allow it:
 - the JHTDB Re_τ series (ODC-By) and the ESM waveform (CC BY 3.0) are included with attribution;
 - the Wiener–Hammerstein measurements are fetched by the official loader, and the model predictions on its test inputs are regenerated locally;
 - the BistableX archive is referenced by its DOI, [10.5281/zenodo.15174157](https://doi.org/10.5281/zenodo.15174157);
-- the Real Vibrations signal was not retrieved.
+- the Real Vibrations audit uses the public record pages only. The signal was not downloaded: the NiPS use policy forbids modifying or redistributing it without written authorization, so evidence computed from it could not be archived here and rechecked by others (details in `THIRD_PARTY.md`).
 
 `THIRD_PARTY.md` records each decision, and `SOURCES_NOT_REDISTRIBUTED.json` lists every withheld file with its URL or DOI and SHA-256, so the same bytes can be retrieved and verified. These are distribution decisions, not legal assessments.
 
@@ -301,19 +301,19 @@ Third-party material is redistributed only where its stated terms allow it:
 
 ---
 
-### Citing FedCSE
+### Citing FederatedCSE
 
-If you use **FedCSE** in your research, please cite the paper and this repository:
+If you use **FederatedCSE** in your research, please cite the paper and this repository:
 
 > **A. Cunha Jr**, *Federated computational assets as basic infrastructure for data-driven science and engineering*, submitted to *Data-Centric Engineering*, 2026.
 
 ```bibtex
-@misc{CunhaJr2026FedCSE,
+@misc{CunhaJr2026FederatedCSE,
    author       = {A. {Cunha~Jr}},
-   title        = {{FedCSE}: Federated Computational Assets for Data-Driven Science and Engineering},
+   title        = {{FederatedCSE}: Federated Computational Assets for Data-Driven Science and Engineering},
    year         = {2026},
    howpublished = {GitHub repository},
-   url          = {https://github.com/americocunhajr/FedCSE},
+   url          = {https://github.com/americocunhajr/FederatedCSE},
 }
 ```
 
@@ -323,7 +323,7 @@ Machine-readable citation metadata are in `CITATION.cff`. The paper's Data Avail
 
 ### License
 
-The code in **FedCSE** is released under the MIT license; see the LICENSE file for details. Records, documentation and figures written for this work are released under CC BY 4.0 (`LICENSE-CC-BY-4.0.md`). Third-party material keeps its own terms (`THIRD_PARTY.md`). All new code contributions must be made under the MIT license.
+The code in **FederatedCSE** is released under the MIT license; see the LICENSE file for details. Records, documentation and figures written for this work are released under CC BY 4.0 (`LICENSE-CC-BY-4.0.md`). Third-party material keeps its own terms (`THIRD_PARTY.md`). All new code contributions must be made under the MIT license.
 
 <img src="logo/mit_license_red.png" width="10%">
 
@@ -338,6 +338,8 @@ The code in **FedCSE** is released under the MIT license; see the LICENSE file f
 ### Funding
 
 <img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%">
+
+This work was also supported by the National Institute of Science and Technology – Smart Structures in Engineering (INCT-EIE), funded by CNPq under grant 406148/2022-8, and by the Minas Gerais State Research Support Foundation (FAPEMIG).
 
 ---
 

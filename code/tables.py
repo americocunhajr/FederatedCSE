@@ -47,21 +47,24 @@ def capabilities():
     m = load(ROOT / "prior_art_matrix.json")
     cols = m["standards"]
     head = " & ".join(rf"\rotatebox{{90}}{{\TCH{{{tex(c.get('short', c['label']))}}}}}" for c in cols) \
-        + r" & \rotatebox{90}{\TCH{This profile}}"
-    sym = {"N": "N", "E": "E", "D": "D", "-": "--", "RQ": "R, Q", "Q": "Q", "R": "R"}
+        + r" & \rotatebox{90}{\TCH{\textcolor{DCEBlue}{This profile}}}"
+    # v41: glyphs (defined in the manuscript preamble) in place of letter codes
+    sym = {"N": r"\gfull", "E": r"\ghalf", "D": r"\gdoc", "-": r"\gnone", "RQ": r"\gfull\,\gquery",
+           "Q": r"\gquery", "R": r"\gfull"}
     rows = []
     for cap in m["capabilities"]:
         cells = " & ".join(sym[cap["cells"][c["key"]]] for c in cols)
         rows.append(f"{tex(cap['label'])} & {cells} & {sym[cap['cells']['profile']]}\\\\")
     cites = ", ".join(rf"{tex(c['label'])} \citep{{{c['cite']}}}" for c in cols)
     body = (r"\begin{table}[!t]" "\n"
-            r"\TBL{\caption{What related specifications provide, as established by the inspected texts. "
-            r"N, native term; E, representable through the specification's extension mechanism; D, required as "
-            r"documentation by a process standard; R, required by the specification proposed here; Q, exercised by an "
-            r"executable search request; a dash means that the inspected text does not establish the capability, not "
-            r"that it cannot be represented, for instance by combining specifications. Sources: " + cites + r"}\label{tab:capabilities}}{%" "\n"
-            r"\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.08}" "\n"
-            r"\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X" + "c" * (len(cols) + 1) + "@{}}\\toprule\n"
+            r"\TBL{\caption{What related specifications provide, as established by the inspected texts: "
+            r"\gfull\ native term; \ghalf\ representable through the specification's extension mechanism; \gdoc\ required "
+            r"as documentation by a process standard; \gnone\ not established by the inspected text, which does not mean that "
+            r"the capability cannot be represented, for instance by combining specifications. In the last column, \gfull\ "
+            r"marks an element required by the specification proposed here and \gquery\ a capability exercised by an "
+            r"executable search request. Sources: " + cites + r"}\label{tab:capabilities}}{%" "\n"
+            r"\scriptsize\setlength{\tabcolsep}{2.2pt}\renewcommand{\arraystretch}{1.25}\rowcolors{2}{}{DCEZebra}" "\n"
+            r"\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X" + "c" * len(cols) + ">{\\columncolor{DCEInfoBg}}c}\\toprule\n"
             r"\TCH{Capability} & " + head + r"\\\midrule" "\n" + "\n".join(rows) + "\n"
             r"\botrule\end{tabularx}}" "\n" r"\end{table}" "\n")
     return body
@@ -86,23 +89,29 @@ def queries():
     rows = []
     for k, (q, clauses) in SHORT.items():
         c = counts[k]
-        rows.append(f"{k} & {q} & {clauses} & {c['match']} & {c['indeterminate']}\\\\")
+        cnt = lambda n, col: (rf"\textcolor{{{col}}}{{\textbf{{{n}}}}}" if n else rf"\textcolor{{black!40}}{{{n}}}")
+        rows.append(f"\\textcolor{{DCEBlue}}{{\\textbf{{{k}}}}} & {q} & {clauses} & {cnt(c['match'], 'DCEPassText')} "
+                    f"& {cnt(c['indeterminate'], 'DCEWarnText')}\\\\")
     n = sum(load(ROOT / "outputs/step06/query_results.json")["results"][0]["counts"].values())
     return (r"\begin{table}[!t]" "\n"
             r"\TBL{\caption{Representative search requests (competency queries, set cq-v0.6) and their outcomes over the " + str(n) +
-            r" reference records. Match: the recorded information establishes every condition; Indet.: it is "
-            r"insufficient to decide; all other records are non-matches. CQ1--CQ6 descend from requests frozen before "
+            r" reference records: \outmatch, the recorded information establishes every condition; \outindet, it is "
+            r"insufficient to decide; all other records are non-matches. CQ1--CQ6 descend, five of them with revisions, from requests frozen before "
             r"the audited records were evaluated; CQ7 and CQ8 were added with the Burgers example. CQ8 combines the "
             r"coverage condition of CQ7 with an accuracy condition}\label{tab:queries}}{%" "\n"
-            r"\scriptsize\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.05\textwidth}"
-            r">{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}X rr@{}}\toprule" "\n"
-            r"\TCH{ID} & \TCH{Request} & \TCH{Clauses} & \TCH{Match} & \TCH{Indet.}\\\midrule" "\n"
+            r"\scriptsize\zebra\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.05\textwidth}"
+            r">{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}X cc}\toprule" "\n"
+            r"\TCH{ID} & \TCH{Request} & \TCH{Clauses} & \TCH{\textcolor{DCEPassText}{Match}} & "
+            r"\TCH{\textcolor{DCEWarnText}{Indet.}}\\\midrule" "\n"
             + "\n".join(rows) + "\n" r"\botrule\end{tabularx}}" "\n" r"\end{table}" "\n")
 
 
 # ----------------------------------------------------------------------
-USE = {"explicit-permission": "permitted", "conditional-permission": "conditional",
-       "undetermined": "undetermined", "prohibition": "prohibited", "not-applicable": "n/a"}
+USE = {"explicit-permission": r"\gfull[DCEPassText]\ permitted", "conditional-permission": r"\ghalf[DCEWarnText]\ conditional",
+       "undetermined": r"\gunknown\ undetermined", "prohibition": r"\gno\ prohibited", "not-applicable": "n/a"}
+# v41: one glyph per suitability outcome, the same shapes as the permission columns and Figure 3
+SUIT = {"candidate suitable": r"\gfull[DCEPassText]", "conditionally suitable": r"\ghalf[DCEWarnText]",
+        "insufficient evidence": r"\gunknown", "incompatible with the stated task": r"\gno"}
 
 
 def reuse():
@@ -113,18 +122,20 @@ def reuse():
         r = recs[c["record"]]
         ev = r["eng:evidence"]
         use = {u["eng:activity"]: u["eng:status"] for u in r["eng:accessAndTerms"]["eng:useAssessments"]}
-        rows.append(f"{tex(c['label'])} & {tex(c['task'])} & {tex(c['statement'])} "
-                    f"& {tex(ev['eng:runIdentity'])}; {tex(ev['eng:reproducibility'])} "
-                    f"& {USE[use['model-training']]}; {USE[use['redistribution']]}\\\\[3pt]")
+        rows.append(f"{tex(c['label'])} & {tex(c['task'])} & {SUIT[c['outcome']]}\\ {tex(c['statement'])} "
+                    f"& {tex(ev['eng:runIdentity'])}\\newline {tex(ev['eng:reproducibility'])} "
+                    f"& {USE[use['model-training']]}\\newline {USE[use['redistribution']]}\\\\[3pt]")
     return (r"\begin{table}[!t]" "\n"
             r"\TBL{\caption{One reuse task per audited case. Scientific suitability is the author's judgment, with four "
-            r"outcomes; run identity and reproducibility, and the training and redistribution status, are read from the "
+            r"outcomes: \gfull[DCEPassText]\ candidate suitable, \ghalf[DCEWarnText]\ conditionally suitable, \gunknown\ "
+            r"insufficient evidence and \gno\ incompatible with the task. Run identity and reproducibility, and the status "
+            r"for model training and redistribution (the same glyphs as Figure~\ref{fig:cases}b), are read from the "
             r"reference records and do not decide suitability}\label{tab:reuse}}{%" "\n"
-            r"\scriptsize\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.10\textwidth}"
+            r"\scriptsize\zebra\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.10\textwidth}"
             r">{\raggedright\arraybackslash}p{.22\textwidth}>{\raggedright\arraybackslash}X"
-            r">{\raggedright\arraybackslash}p{.17\textwidth}>{\raggedright\arraybackslash}p{.15\textwidth}@{}}\toprule" "\n"
-            r"\TCH{Case} & \TCH{Reuse task} & \TCH{Scientific suitability} & \TCH{Run identity;\newline reproducibility} & "
-            r"\TCH{Training;\newline redistribution}\\\midrule" "\n" + "\n".join(rows) + "\n"
+            r">{\raggedright\arraybackslash}p{.15\textwidth}>{\raggedright\arraybackslash}p{.15\textwidth}}\toprule" "\n"
+            r"\TCH{Case} & \TCH{Reuse task} & \TCH{Scientific suitability} & \TCH{Run identity /\newline reproducibility} & "
+            r"\TCH{Training /\newline redistribution}\\\midrule" "\n" + "\n".join(rows) + "\n"
             r"\botrule\end{tabularx}}" "\n" r"\end{table}" "\n")
 
 
@@ -137,7 +148,8 @@ def pilot_table():
         if e["id"] in ("E1", "E3", "E4"):
             thr = f"{100 * e['threshold']:.0f}\\%"
         op = r"$\ge$" if e["direction"] == ">=" else r"$\le$"
-        rows.append(f"{e['id']} & {tex(e['name'])} & {tex(e['statistic'])} {op} {thr} & {tex(e['denominator'])}\\\\")
+        rows.append(f"\\textcolor{{DCEBlue}}{{\\textbf{{{e['id']}}}}} & {tex(e['name'])} & {tex(e['statistic'])} {op} {thr} "
+                    f"& {tex(e['denominator'])}\\\\")
     d = p["design"]
     return (r"\begin{table}[!t]" "\n"
             r"\TBL{\caption{Primary agreement endpoints of the draft pilot protocol (version " + p["version"] +
@@ -146,9 +158,9 @@ def pilot_table():
             r" assets, otherwise random samples of at least " + str(d["stratifiedMinimum"]) +
             r" within strata of repository maturity and data origin; confidence intervals from a bootstrap of "
             r"complete assets}\label{tab:pilot}}{%" "\n"
-            r"\scriptsize\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.04\textwidth}"
+            r"\scriptsize\zebra\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{.04\textwidth}"
             r">{\raggedright\arraybackslash}p{.20\textwidth}>{\raggedright\arraybackslash}p{.27\textwidth}"
-            r">{\raggedright\arraybackslash}X@{}}\toprule" "\n"
+            r">{\raggedright\arraybackslash}X}\toprule" "\n"
             r"\TCH{ID} & \TCH{Endpoint} & \TCH{Statistic and criterion} & \TCH{Denominator}\\\midrule" "\n"
             + "\n".join(rows) + "\n" r"\botrule\end{tabularx}}" "\n" r"\end{table}" "\n")
 
