@@ -341,7 +341,7 @@ The code in **FederatedCSE** is released under the MIT license; see the LICENSE 
 
 ### Funding
 
-<img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%"> &nbsp; &nbsp; <img src="logo/logo_inct-eie.png" width="10%">
+<img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%"> &nbsp; &nbsp; <img src="logo/logo_inct-eie.png" width="10%"> &nbsp; &nbsp; <img src="logo/fapemig.png" width="10%">
 
 This work was supported by:
 
