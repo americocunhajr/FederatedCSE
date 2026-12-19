@@ -49,7 +49,7 @@ nav a.gh{color:var(--ink);border:1px solid var(--line)}
 <header><div class="wrap">
   <a class="brand" href="#top"><img src="logo/federatedcse-mark-dark-bg.svg" alt=""><span>Federated<b>CSE</b></span></a>
   <nav aria-label="Sections">
-    <a href="#idea">Idea</a><a href="#federation">Federation</a><a href="#profile">Profile</a><a href="#evidence">Evidence</a><a href="#cases">Audited cases</a><a href="#reproduce">Reproduce</a><a href="#cite">Cite</a><a href="#support">Support</a>
+    <a href="#idea">Idea</a><a href="#federation">Federation</a><a href="#profile">Profile</a><a href="#evidence">Evidence</a><a href="#cases">Audited cases</a><a href="#reproduce">Reproduce</a><a href="#cite">Cite</a><a href="#about">About</a><a href="#support">Support</a>
     <a class="gh" href="https://github.com/americocunhajr/FederatedCSE">GitHub</a>
   </nav>
 </div></header>
@@ -395,14 +395,43 @@ cd code
     <p>A. Cunha Jr, <i>Federated computational assets as basic infrastructure for data-driven science and engineering</i>, submitted to <i>Data-Centric Engineering</i>, 2026.</p>
     <p class="mute">Please cite the paper and the repository. Machine-readable metadata are in <code>CITATION.cff</code>; the paper's Data Availability Statement names the commit it used. No archived copy with a DOI exists yet.</p>
   </div>
-  <div class="code"><button class="copy" type="button" data-copy="bib">Copy</button><pre id="bib" class="bib"><span class="bt">@misc</span><span class="bp">{</span><span class="bk">CunhaJr2026FederatedCSE</span>,
-   <span class="bf">author</span>       <span class="bp">=</span> <span class="bp">{</span><span class="bv">A. {Cunha~Jr}</span><span class="bp">}</span>,
-   <span class="bf">title</span>        <span class="bp">=</span> <span class="bp">{</span><span class="bv">{FederatedCSE}: Federated Computational Assets
-                   for Data-Driven Science and Engineering</span><span class="bp">}</span>,
-   <span class="bf">year</span>         <span class="bp">=</span> <span class="bp">{</span><span class="bn">2026</span><span class="bp">}</span>,
-   <span class="bf">howpublished</span> <span class="bp">=</span> <span class="bp">{</span><span class="bv">GitHub repository</span><span class="bp">}</span>,
-   <span class="bf">url</span>          <span class="bp">=</span> <span class="bp">{</span><span class="bu">https://github.com/americocunhajr/FederatedCSE</span><span class="bp">}</span>,
+  <div class="code"><button class="copy" type="button" data-copy="bib">Copy</button><pre id="bib" class="bib"><span class="bt">@unpublished</span><span class="bp">{</span><span class="bk">CunhaJr2026FederatedCSE</span>,
+   <span class="bf">author</span> <span class="bp">=</span> <span class="bp">{</span><span class="bv">A. {Cunha~Jr}</span><span class="bp">}</span>,
+   <span class="bf">title</span>  <span class="bp">=</span> <span class="bp">{</span><span class="bv">Federated computational assets as basic infrastructure
+             for data-driven science and engineering</span><span class="bp">}</span>,
+   <span class="bf">note</span>   <span class="bp">=</span> <span class="bp">{</span><span class="bv">Submitted to Data-Centric Engineering</span><span class="bp">}</span>,
+   <span class="bf">year</span>   <span class="bp">=</span> <span class="bp">{</span><span class="bn">2026</span><span class="bp">}</span>,
+   <span class="bf">url</span>    <span class="bp">=</span> <span class="bp">{</span><span class="bu">https://github.com/americocunhajr/FederatedCSE</span><span class="bp">}</span>,
 <span class="bp">}</span></pre></div>
+</div></section>
+
+<style>
+.about{background:radial-gradient(900px 500px at 85% 80%,#17303a 0%,transparent 60%),var(--bg)}
+.acard{display:grid;grid-template-columns:minmax(220px,.72fr) minmax(0,1.28fr);gap:clamp(28px,5vw,58px);align-items:center}
+.aimg{position:relative;overflow:hidden;border-radius:16px;border:1px solid var(--line);background:#16262d;aspect-ratio:1/1;max-width:460px}
+.aimg img{display:block;width:100%;height:100%;object-fit:cover}
+.aimg::after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(8,17,21,.82));pointer-events:none}
+.aimg span{position:absolute;left:20px;right:20px;bottom:18px;z-index:1;font-size:14px;font-weight:500;color:#cfe6f2}
+.acont .lab{color:var(--sky);font-size:15px;font-weight:600;margin-bottom:8px}
+.acont h2{margin-bottom:22px}
+.acont h3{font-size:24px;margin-bottom:4px}
+.role{color:#f0b04a;font-weight:500;font-size:15.5px;margin-bottom:20px;max-width:none}
+.alinks{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+.alinks .tl{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid #6d7e8d;padding:10px 0 2px}
+.alinks .tl:hover{color:var(--sky)}
+@media(max-width:820px){.acard{grid-template-columns:minmax(0,1fr)}.aimg{max-width:380px}}
+</style>
+<section class="band about" id="about"><div class="wrap acard">
+  <div class="aimg"><img src="images/americo.jpg" width="600" height="600" loading="lazy" alt="Portrait of Americo Cunha Jr"><span>Mathematics · Computation · Engineering</span></div>
+  <div class="acont">
+    <p class="lab">The person behind the project</p>
+    <h2>About the author</h2>
+    <h3>Americo Cunha Jr</h3>
+    <p class="role">Computational Scientist at LNCC · Professor of Applied and Computational Mathematics at UERJ</p>
+    <p class="mute">Americo Cunha Jr works at the intersection of applied mathematics, computational science and engineering. His research includes nonlinear dynamics, uncertainty quantification, computational mechanics, scientific machine learning and data-driven modeling, with applications to metamaterials, energy harvesting, intelligent structures and mathematical epidemiology.</p>
+    <p class="mute">FederatedCSE takes these interests to research infrastructure: how simulation and experimental data, the models trained on them and the evidence of their accuracy can stay interpretable and reusable across independent institutions.</p>
+    <div class="alinks"><a class="btn s" href="https://americocunha.org/">Academic website ↗</a><a class="tl" href="https://github.com/americocunhajr">GitHub profile ↗</a><span class="mute">americo@lncc.br</span></div>
+  </div>
 </div></section>
 
 <style>
@@ -449,7 +478,7 @@ footer{background:#0a1215;border-top:1px solid var(--line)}
 <footer class="band"><div class="wrap">
   <div class="fgrid">
     <div class="fbrand"><img src="logo/federatedcse-logo-dark-bg.svg" alt="FederatedCSE"><p>Open companion of the position paper, with every script needed to regenerate its numbers, tables and figures.</p></div>
-    <div><h3>Author</h3><p>Americo Cunha Jr</p><p>Contact: americo@lncc.br</p></div>
+    <div><h3>Contact</h3><p>Americo Cunha Jr</p><p>americo@lncc.br</p></div>
     <div><h3>Repository</h3><p><a href="https://github.com/americocunhajr/FederatedCSE">github.com/americocunhajr/FederatedCSE</a></p><p>Supplement used by the paper: commit <a href="https://github.com/americocunhajr/FederatedCSE/tree/48d927f17d20c1ffea7913e8615c754fbbf8dc84"><code>48d927f</code></a></p></div>
   </div>
   <p class="fine">The audited records are the author's annotations of public sources and certify neither the data, the physics nor any licence. The federation runs as local services on one machine; interoperability between independent institutional services is the subject of the proposed pilot.</p>

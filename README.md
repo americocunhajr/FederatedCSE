@@ -313,12 +313,12 @@ If you use **FederatedCSE** in your research, please cite the paper and this rep
 > **A. Cunha Jr**, *Federated computational assets as basic infrastructure for data-driven science and engineering*, submitted to *Data-Centric Engineering*, 2026.
 
 ```bibtex
-@misc{CunhaJr2026FederatedCSE,
-   author       = {A. {Cunha~Jr}},
-   title        = {{FederatedCSE}: Federated Computational Assets for Data-Driven Science and Engineering},
-   year         = {2026},
-   howpublished = {GitHub repository},
-   url          = {https://github.com/americocunhajr/FederatedCSE},
+@unpublished{CunhaJr2026FederatedCSE,
+   author = {A. {Cunha~Jr}},
+   title  = {Federated computational assets as basic infrastructure for data-driven science and engineering},
+   note   = {Submitted to Data-Centric Engineering},
+   year   = {2026},
+   url    = {https://github.com/americocunhajr/FederatedCSE},
 }
 ```
 
