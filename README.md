@@ -2,6 +2,8 @@
 
 **FederatedCSE** is the open companion of the position paper *Federated computational assets as basic infrastructure for data-driven science and engineering* (A. Cunha Jr, submitted to *Data-Centric Engineering*). It contains a compact engineering application profile for computational assets, the records of six audited engineering datasets, two executable lineages from data to models and validation evidence, a three-provider federation proof of concept, and every script needed to regenerate the numbers, tables and figures of the paper with one command.
 
+**Project website:** [americocunhajr.github.io/FederatedCSE](https://americocunhajr.github.io/FederatedCSE/)
+
 <p align="center">
 <img src="manuscript/figure1_problem_federation.png" width="85%" alt="Recorded evidence supports both reuse and justified recomputation; federation connects independently governed repositories">
 </p>
@@ -256,6 +258,8 @@ FederatedCSE/
 │   ├── audit/                    # source manifest and redistributable sources
 │   └── results/                  # audit results used by the figures
 │
+├── docs/                         # project website (GitHub Pages)
+│
 └── logo/                         # logos used in this README
 ```
 
@@ -337,7 +341,7 @@ The code in **FederatedCSE** is released under the MIT license; see the LICENSE 
 
 ### Funding
 
-<img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%">
+<img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%"> &nbsp; &nbsp; <img src="logo/logo_inct-eie.png" width="10%">
 
 This work was also supported by the National Institute of Science and Technology – Smart Structures in Engineering (INCT-EIE), funded by CNPq under grant 406148/2022-8, and by the Minas Gerais State Research Support Foundation (FAPEMIG).
 

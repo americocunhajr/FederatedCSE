@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FederatedCSE</title>
+<meta name="claude:search" content="Project website for FederatedCSE, the open companion of a position paper on federated computational assets for data-driven science and engineering. It explains the idea, the metadata profile, the three-valued search answers and the reproducible demonstrations, with commands to rerun the verification and a citation to copy. Dark, organized research-project homepage with a federation illustration, figures and a logo.">
+<link rel="icon" href="logo/federatedcse-icon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0e171b;--bg2:#121f25;--card:#16262d;--line:#243b45;--ink:#eef3f4;--mute:#a7b9bf;--sky:#56b4e9;--org:#e69f00;--pink:#cc79a7;--ok:#6fcf9f;--warn:#eabd4e;--bad:#f07c6c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.08;margin:0 0 .5em;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--sky)}
+code,pre{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace}pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.band{padding-block:clamp(44px,6vw,96px);padding-inline:max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}.mute{color:var(--mute)}.lead{font-size:clamp(17px,1.6vw,20px);color:#d5e0e3}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:10;background:rgba(14,23,27,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:600;font-size:18px;flex:none}
+.brand img{width:34px;height:34px}.brand b{color:var(--sky);font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px;min-height:44px;display:flex;align-items:center}
+nav a:hover{color:var(--ink);background:var(--card)}
+nav a.gh{color:var(--ink);border:1px solid var(--line)}
+@media(max-width:900px){header{position:static}header .wrap{flex-wrap:wrap;gap:4px}nav{margin-left:0;width:100%}}
+</style>
+<header><div class="wrap">
+  <a class="brand" href="#top"><img src="logo/federatedcse-mark-dark-bg.svg" alt=""><span>Federated<b>CSE</b></span></a>
+  <nav aria-label="Sections">
+    <a href="#idea">Idea</a><a href="#federation">Federation</a><a href="#profile">Profile</a><a href="#evidence">Evidence</a><a href="#cases">Audited cases</a><a href="#reproduce">Reproduce</a><a href="#cite">Cite</a><a href="#support">Support</a>
+    <a class="gh" href="https://github.com/americocunhajr/FederatedCSE">GitHub</a>
+  </nav>
+</div></header>
+
+<style>
+.hero{padding-top:clamp(36px,5vw,72px);background:radial-gradient(1200px 600px at 78% 40%,#16303a 0%,transparent 60%),var(--bg)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,4.4vw,52px);line-height:1.05;margin-bottom:.45em}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.p{background:var(--sky);color:#06202d}.btn.s{border:1px solid var(--line);color:var(--ink);background:var(--card)}
+.btn:hover{filter:brightness(1.08)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;font-size:14px}.chips span{border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--mute)}
+.chips span b{color:var(--ink);font-weight:500}
+.art svg{width:100%;height:auto;display:block}
+.art text{font-family:"IBM Plex Sans",sans-serif}
+.flow{stroke-dasharray:5 9;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-28}}
+.cap{font-size:14px;color:var(--mute);margin-top:6px;max-width:none}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>Federated computational assets for data-driven science and engineering</h1>
+    <p class="lead">Simulation, experimental and field data, the models trained on them and the evidence of how well those models perform stay scientifically useful only while that evidence travels with them. FederatedCSE is an engineering metadata profile, a set of reference records and a working federation that keep it attached across independently governed repositories.</p>
+    <div class="btns">
+      <a class="btn p" href="https://github.com/americocunhajr/FederatedCSE">Open the repository</a>
+      <a class="btn s" href="#reproduce">Reproduce in one command</a>
+    </div>
+    <div class="chips"><span>Profile <b>0.8.0</b></span><span>Interface <b>0.6.0</b></span><span>Queries <b>cq-v0.6</b></span><span>Code <b>MIT</b> · records <b>CC BY 4.0</b></span></div>
+  </div>
+  <figure class="art" style="margin:0">
+    <svg viewBox="0 0 640 480" role="img" aria-labelledby="artT">
+      <title id="artT">Six repositories, each behind an adapter, connected to a central registry that routes requests and returns answers with reasons</title>
+      <defs>
+        <linearGradient id="body" x1="0" x2="1"><stop offset="0" stop-color="#2a4552"/><stop offset=".55" stop-color="#1b2f38"/><stop offset="1" stop-color="#111f25"/></linearGradient>
+        <linearGradient id="top" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4b6f7e"/><stop offset="1" stop-color="#2c4652"/></linearGradient>
+        <linearGradient id="hubtop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef6f8"/><stop offset="1" stop-color="#b9cdd3"/></linearGradient>
+        <radialGradient id="glow"><stop offset="0" stop-color="#56b4e9" stop-opacity=".32"/><stop offset="1" stop-color="#56b4e9" stop-opacity="0"/></radialGradient>
+        <symbol id="cyl" viewBox="0 0 80 96" overflow="visible">
+          <ellipse cx="46" cy="84" rx="40" ry="8" fill="#050b0d" opacity=".55"/>
+          <path d="M4 16V72A36 10 0 0 0 76 72V16Z" fill="url(#body)"/>
+          <path d="M4 28A36 10 0 0 0 76 28V36A36 10 0 0 1 4 36Z" fill="currentColor"/>
+          <path d="M4 52A36 10 0 0 0 76 52" fill="none" stroke="#3d5966" stroke-width="1.2"/>
+          <path d="M8 20V68" stroke="#6d93a2" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="40" cy="16" rx="36" ry="10" fill="url(#top)" stroke="#5f8494" stroke-width="1"/>
+        </symbol>
+        <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#7fb8d4" fill-opacity=".22"/></pattern>
+        <radialGradient id="fade"><stop offset=".35" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+        <mask id="dm"><rect width="640" height="480" fill="url(#fade)"/></mask>
+        <symbol id="ad" viewBox="0 0 22 22" overflow="visible"><rect x="1" y="1" width="20" height="20" rx="5" fill="#0e171b" stroke="#56b4e9" stroke-width="2"/><path d="M7 11h8M11 7v8" stroke="#56b4e9" stroke-width="2" stroke-linecap="round"/></symbol>
+      </defs>
+      <rect width="640" height="480" fill="url(#dots)" mask="url(#dm)"/>
+      <circle cx="320" cy="250" r="170" fill="url(#glow)"/>
+      <g stroke="#3f6070" stroke-width="2" fill="none">
+        <path d="M320 250L110 115M320 250L320 60M320 250L530 115M320 250L545 335M320 250L320 392M320 250L95 335"/>
+      </g>
+      <g stroke="#8fd0f3" stroke-width="2.2" fill="none" class="flow">
+        <path d="M320 250L110 115M320 250L320 60M320 250L530 115M320 250L545 335M320 250L320 392M320 250L95 335"/>
+      </g>
+      <g>
+        <use href="#ad" x="179" y="155" width="22" height="22"/><use href="#ad" x="309" y="150" width="22" height="22"/><use href="#ad" x="439" y="155" width="22" height="22"/>
+        <use href="#ad" x="448" y="292" width="22" height="22"/><use href="#ad" x="309" y="327" width="22" height="22"/><use href="#ad" x="169" y="292" width="22" height="22"/>
+      </g>
+      <ellipse cx="324" cy="302" rx="84" ry="15" fill="#050b0d" opacity=".55"/>
+      <path d="M250 236V268A70 18 0 0 0 390 268V236Z" fill="url(#body)"/>
+      <path d="M250 268A70 18 0 0 0 390 268" fill="none" stroke="#56b4e9" stroke-opacity=".5" stroke-width="1.5"/>
+      <ellipse cx="320" cy="236" rx="70" ry="18" fill="url(#hubtop)"/>
+      <g fill="none" stroke-width="4" stroke-linecap="round">
+        <path d="M272.3 229.9A54 13 0 0 1 362.6 228" stroke="#2f9e6d"/>
+        <path d="M367.7 229.9A54 13 0 0 1 323.8 249" stroke="#d29a12"/>
+        <path d="M314.4 248.9A54 13 0 0 1 269.3 231.6" stroke="#d65a49"/>
+      </g>
+      <text x="320" y="241" text-anchor="middle" font-size="15" font-weight="600" fill="#0e171b">Registry</text>
+      <use href="#cyl" x="70" y="67" width="80" height="96" style="color:#56b4e9"/>
+      <use href="#cyl" x="280" y="12" width="80" height="96" style="color:#56b4e9"/>
+      <use href="#cyl" x="490" y="67" width="80" height="96" style="color:#e69f00"/>
+      <use href="#cyl" x="505" y="287" width="80" height="96" style="color:#e69f00"/>
+      <use href="#cyl" x="280" y="344" width="80" height="96" style="color:#cc79a7"/>
+      <use href="#cyl" x="55" y="287" width="80" height="96" style="color:#cc79a7"/>
+      <g font-size="16" fill="#eef3f4" text-anchor="middle" font-weight="500">
+        <text x="110" y="182">JHTDB</text><text x="368" y="44" text-anchor="start">TOP</text><text x="530" y="182">BistableX</text>
+        <text x="545" y="402">Wiener–Hammerstein</text><text x="320" y="456">ESM</text><text x="95" y="402">Real Vibrations</text>
+      </g>
+      <g font-size="13.5" fill="#a7b9bf" text-anchor="middle">
+        <text x="110" y="200">simulation</text><text x="368" y="62" text-anchor="start">simulation</text><text x="530" y="200">laboratory</text>
+        <text x="545" y="420">laboratory</text><text x="320" y="474">field monitoring</text><text x="95" y="420">field monitoring</text>
+      </g>
+      <g font-size="12" fill="#8fd0f3"><text x="206" y="171">adapter</text></g>
+    </svg>
+    <figcaption class="cap">The six repositories audited in the paper. Each keeps its data and access policy; an adapter publishes profile records, and the registry routes a request and combines answers, each with its reason.</figcaption>
+  </figure>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px;margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
+.card p:last-child{margin-bottom:0}
+.risk{display:flex;gap:16px;align-items:flex-start}.risk i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:700;font-size:20px}
+.q{margin-top:32px;border-radius:18px;padding:clamp(22px,3vw,36px);background:linear-gradient(135deg,#173341,#13242c);border:1px solid #2b4d5c}
+.q h3{color:var(--sky);font-size:15px;font-weight:600;margin-bottom:6px}
+.q p{font-size:clamp(18px,1.8vw,22px);line-height:1.45;max-width:none;color:var(--ink)}
+.q .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:28px}
+</style>
+<section class="band" id="idea"><div class="wrap">
+  <h2>Reuse fails in two ways</h2>
+  <p class="lead">A group needs training data for a neural operator of turbulent channel flow near Re<sub>τ</sub> = 1000. A public simulation exists, but its resolution, boundary conditions, averaging window, origin and reuse terms must first be judged against the task.</p>
+  <div class="two">
+    <div class="card risk"><i style="background:#3a2a10;color:var(--org)">↻</i><div><h3>Wasted computation</h3><p class="mute">If the information cannot be checked, the group repeats a costly simulation that already exists.</p></div></div>
+    <div class="card risk"><i style="background:#3b1d1a;color:var(--bad)">!</i><div><h3>Unreliable science</h3><p class="mute">Or it reuses the data, or a model trained on them, under conditions for which their reliability has not been established.</p></div></div>
+  </div>
+  <div class="q"><div class="grid">
+    <div><h3>Research question</h3><p>How can computational data, trained models and validation evidence remain scientifically interpretable and reusable when they are distributed across independently governed repositories?</p></div>
+    <div><h3>Position</h3><p>Computational assets become durable scientific resources when the evidence supporting their interpretation, applicability and reuse remains connected to them. Federation makes this possible across independently governed repositories.</p></div>
+  </div></div>
+</div></section>
+
+<style>
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin:28px 0 40px;counter-reset:s}
+.step{position:relative;padding:22px 20px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--sky);color:#06202d;font-weight:700;font-size:15px;margin-bottom:12px}
+.step p{margin:0;color:var(--mute);font-size:15.5px}
+.outs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.out{border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--card)}
+.out .t{display:flex;align-items:center;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:17px;font-weight:500;margin-bottom:8px}
+.out .t i{font-style:normal;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:"IBM Plex Sans";font-weight:700}
+.out p{margin:0;color:var(--mute);font-size:15.5px}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:28px}
+.lv{display:flex;gap:12px;align-items:baseline;padding:14px 16px;border-radius:12px;border:1px dashed var(--line)}
+.lv.on{border:1px solid #2f6b8c;background:#14303d}.lv b{flex:none;color:var(--sky)}.lv span{color:var(--mute);font-size:15px}
+</style>
+<section class="band alt" id="federation"><div class="wrap">
+  <h2>Federation keeps data where it is and lets evidence travel</h2>
+  <p class="lead">Each repository manages its own resources, while shared rules let information pass between them, much as subdomains exchange only interface data in domain decomposition.</p>
+  <div class="steps">
+    <div class="step"><h3>Repositories keep control</h3><p>Data, storage and access policy stay with the institution that holds them; a steward is accountable for each record.</p></div>
+    <div class="step"><h3>Adapters translate</h3><p>Each repository runs an adapter that turns its local metadata into records of the common profile.</p></div>
+    <div class="step"><h3>The registry routes</h3><p>A researcher submits one request; the registry sends it to the adapters and combines their answers.</p></div>
+    <div class="step"><h3>Answers carry reasons</h3><p>Every record is answered with one of three outcomes and the reason for it, so missing evidence stays visible.</p></div>
+  </div>
+  <h3 style="font-size:24px;margin-bottom:16px">Three answers, never two</h3>
+  <div class="outs">
+    <div class="out"><div class="t" style="color:var(--ok)"><i style="background:#173b2b">✓</i>match</div><p>The available information establishes that every requested condition holds.</p></div>
+    <div class="out"><div class="t" style="color:var(--warn)"><i style="background:#3d3112">?</i>indeterminate</div><p>The information is insufficient to decide. An unrecorded fact is unknown, not false, as in open-world reasoning.</p></div>
+    <div class="out"><div class="t" style="color:var(--bad)"><i style="background:#3d1f1b">×</i>non-match</div><p>At least one condition fails, for instance when Re<sub>τ</sub> does not apply to a circuit model.</p></div>
+  </div>
+  <p class="mute" style="margin-top:18px">Reading missing information as failure would hide reusable data; reading it as success would approve data that may not fit.</p>
+  <div class="levels">
+    <div class="lv on"><b>Level 1</b><span>Exchange of descriptions: specified and tested here.</span></div>
+    <div class="lv"><b>Level 2</b><span>Controlled access to data: future extension.</span></div>
+    <div class="lv"><b>Level 3</b><span>Computation moved to the data: future extension.</span></div>
+  </div>
+</div></section>
+
+<style>
+.aspects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:26px 0 36px}
+.asp{padding:16px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.asp b{display:block;font-weight:600;margin-bottom:4px}.asp span{color:var(--mute);font-size:15px;line-height:1.45;display:block}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 36px}
+.roles code{background:#10232b;border:1px solid #2b4d5c;color:#9fd6f5;border-radius:8px;padding:6px 10px;font-size:14px}
+.env{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+.math{font-family:"IBM Plex Serif",Georgia,serif;font-size:clamp(17px,1.9vw,22px);background:#0b1418;border:1px solid var(--line);border-radius:14px;padding:22px;overflow-x:auto;white-space:nowrap}
+.math i{font-style:italic}
+@media(max-width:800px){.env{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="profile"><div class="wrap">
+  <h2>One record per asset, with its evidence</h2>
+  <p class="lead">The engineering application profile (version 0.8) describes seven asset types in JSON-LD, checked by a JSON Schema and executable rules. Ten aspects answer the questions a researcher asks before reuse, and any element may hold an explicit unknown.</p>
+  <div class="aspects" id="aspects"></div>
+  <h3>Standardized links between assets and activities</h3>
+  <p class="mute">Aligned with PROV-O, they let a reuser follow a trained model back to its data and forward to its validation evidence.</p>
+  <div class="roles"><code>generated-by</code><code>input</code><code>training-data</code><code>execution-environment</code><code>evaluation-benchmark</code><code>validation-target</code><code>derived-from</code><code>revision-of</code></div>
+  <div class="env">
+    <div>
+      <h3>The training envelope says what was sampled, not what is accurate</h3>
+      <p class="mute">Rule TE1 takes, for each non-periodic parameter, the smallest and largest values recorded in the training data. The resulting box summarizes the ranges represented in training; it does not imply that every combination inside was sampled, or that the model is accurate there. Validation records, or justified error estimates, answer that second question.</p>
+    </div>
+    <div class="math" aria-label="E sub p of m equals the interval from the minimum over j of min V sub j p to the maximum over j of max V sub j p; E of m is the product over p of E sub p of m">
+      <i>E<sub>p</sub></i>(<i>m</i>) = [ min<sub><i>j</i></sub> min <i>V<sub>j,p</sub></i> , max<sub><i>j</i></sub> max <i>V<sub>j,p</sub></i> ],&nbsp;&nbsp; <i>E</i>(<i>m</i>) = ∏<sub><i>p</i></sub> <i>E<sub>p</sub></i>(<i>m</i>)
+    </div>
+  </div>
+</div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.axis{position:relative;margin:18px 0 6px}
+.row{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.track{position:relative;height:28px;border-radius:7px;background:#0b1418;border:1px solid var(--line);overflow:hidden}
+.seg{position:absolute;top:3px;bottom:3px;border-radius:5px;left:calc((var(--a) - 10)/65*100%);width:calc((var(--b) - var(--a))/65*100%)}
+.band30{position:absolute;top:0;bottom:0;left:calc(20/65*100%);width:calc(15/65*100%);background:repeating-linear-gradient(135deg,rgba(234,189,78,.22) 0 6px,rgba(234,189,78,.08) 6px 12px);border-inline:1.5px solid var(--warn)}
+.ticks{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;font-size:13px;color:var(--mute)}
+.ticks div{position:relative;height:18px}.ticks span{position:absolute;transform:translateX(-50%)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:22px}
+.res .card{padding:18px 20px}.res h3{font-size:16px;margin-bottom:10px}
+.vt{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:6px 0;border-top:1px solid var(--line)}
+.ok{color:var(--ok)}.no{color:var(--bad)}
+.meter{margin-top:26px}
+.mrow{display:grid;grid-template-columns:120px minmax(0,1fr) 64px;gap:12px;align-items:center;margin:10px 0;font-size:15px}
+.mbar{position:relative;height:22px;border-radius:6px;background:#0b1418;border:1px solid var(--line)}
+.mbar s{position:absolute;inset:2px auto 2px 2px;border-radius:4px;background:var(--sky);text-decoration:none}
+.req{position:absolute;top:-6px;bottom:-6px;left:90%;border-left:2px solid var(--warn)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:14px;margin-top:44px}
+.big div{padding:18px 20px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.big b{display:block;font-size:clamp(30px,3.4vw,42px);font-weight:600;line-height:1.05;color:var(--ink)}
+.big span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.ev{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.row,.ticks{grid-template-columns:84px minmax(0,1fr)}.mrow{grid-template-columns:84px minmax(0,1fr) 54px}}
+</style>
+<section class="band alt" id="evidence"><div class="wrap">
+  <h2>Training coverage does not establish predictive accuracy</h2>
+  <div class="ev">
+    <div>
+      <p class="lead">Two kernel-ridge surrogates of the viscous Burgers equation were trained on different Reynolds-number ranges from 1,190 pseudo-spectral simulations. A researcher asks for a surrogate for 30 ≤ Re ≤ 45.</p>
+      <p class="mute">Looking only at training ranges, surrogate v2 is the right choice: its envelope covers the band. Its validation records tell a different story. On the 92 test samples in the band, only 42 predictions (45.7%; Wilson 95% interval 35.9–55.8%) have relative error at most 2%, against an illustrative requirement of 90%. The median error there is 2.3%, the 90th percentile 8.4%.</p>
+      <div class="res">
+        <div class="card"><h3>CQ7 · coverage only</h3><div class="vt"><span>surrogate v2</span><span class="ok">✓ match</span></div><div class="vt"><span>surrogate v1</span><span class="no">× non-match</span></div></div>
+        <div class="card"><h3>CQ8 · coverage and accuracy</h3><div class="vt"><span>surrogate v2</span><span class="no">× non-match</span></div><div class="vt"><span>surrogate v1</span><span class="no">× non-match</span></div></div>
+      </div>
+    </div>
+    <div>
+      <h3>Training envelopes (rule TE1) and the requested band</h3>
+      <div class="row"><span>Surrogate v1</span><div class="track"><div class="band30"></div><div class="seg" style="--a:10.06;--b:24.96;background:#7f98a3"></div></div></div>
+      <div class="row"><span>Surrogate v2</span><div class="track"><div class="band30"></div><div class="seg" style="--a:10.06;--b:49.92;background:var(--sky)"></div></div></div>
+      <div class="row"><span>Test split</span><div class="track"><div class="band30"></div><div class="seg" style="--a:10;--b:75;background:#2c4652"></div></div></div>
+      <div class="ticks"><i></i><div><span style="left:0%;transform:none">10</span><span style="left:15.38%">20</span><span style="left:30.77%">30</span><span style="left:46.15%">40</span><span style="left:61.54%">50</span><span style="left:76.92%">60</span><span style="left:92.31%">70</span></div></div>
+      <p class="cap">Reynolds number. v1: Re ∈ [10.06, 24.96]; v2: Re ∈ [10.06, 49.92]; test split: 390 samples on [10, 75]. Hatched: the requested band 30–45.</p>
+      <div class="meter">
+        <h3>Test predictions in the band within 2% error</h3>
+        <div class="mrow"><span>Surrogate v2</span><div class="mbar"><s style="width:calc(45.7% - 4px)"></s><i class="req"></i></div><b>45.7%</b></div>
+        <div class="mrow"><span>Surrogate v1</span><div class="mbar"><s style="width:calc(1.1%);background:#7f98a3"></s><i class="req"></i></div><b>1.1%</b></div>
+        <p class="cap">Amber line: the illustrative requirement of 90%. The fractions are empirical properties of a finite test set, not guarantees.</p>
+      </div>
+    </div>
+  </div>
+  <div class="big">
+    <div><b>29</b><span>reference records pass the four automated compliance levels</span></div>
+    <div><b>464</b><span>record–query comparisons agree in a two-provider run</span></div>
+    <div><b>9</b><span>federation scenarios, from stale records to an unavailable provider, give the answers fixed in advance</span></div>
+    <div><b>20</b><span>tests with deliberately invalid records are rejected at the expected level</span></div>
+    <div><b>43.3 mV</b><span>free-run test RMSE of the open Wiener–Hammerstein model, linked to its data and script by checksums</span></div>
+  </div>
+</div></section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:16px;margin-top:28px}
+.case{border-radius:14px;background:var(--card);border:1px solid var(--line);padding:20px 22px;border-top:4px solid var(--c)}
+.case h3{margin-bottom:2px}.case .o{color:var(--c);font-size:14px;font-weight:500;margin-bottom:10px}
+.case p{color:var(--mute);font-size:15px;margin:0}
+.finds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:30px}
+.find{padding:18px 20px;border-radius:14px;background:#10232b;border:1px solid #2b4d5c}
+.find b{display:block;font-size:30px;font-weight:600;line-height:1.1;color:var(--sky)}.find span{color:#cfdde1;font-size:15px}
+</style>
+<section class="band" id="cases"><div class="wrap">
+  <h2>A dataset can describe its system well and still fail a reuse decision</h2>
+  <p class="lead">Six public records, chosen to span simulation, laboratory and field-monitoring repositories of different maturity, were described with the profile. Every gap became an explicit, searchable field.</p>
+  <div class="cases" id="caselist"></div>
+  <div class="finds">
+    <div class="find"><b>6 of 6</b><span>state data origin and system</span></div>
+    <div class="find"><b>0 of 6</b><span>give a complete quantified uncertainty characterization for the reuse task</span></div>
+    <div class="find"><b>0 of 6</b><span>have a persistent identifier that resolves to the audited unit</span></div>
+    <div class="find"><b>4 of 6</b><span>leave permission to train models undetermined</span></div>
+  </div>
+</div></section>
+
+<style>
+.gal{display:flex;align-items:flex-start;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;margin-top:24px}
+.fig{flex:0 0 min(86%,760px);scroll-snap-align:start;margin:0;background:#fff;border-radius:14px;padding:14px;color:#1a1a1a}
+.fig img{width:100%;height:auto;display:block}
+.fig figcaption{font-size:14.5px;margin-top:10px;color:#2a2a2a;line-height:1.45}
+.gnav{display:flex;gap:10px;margin-top:12px}
+.gnav button{min-width:46px;min-height:46px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer}
+</style>
+<section class="band alt" id="figures"><div class="wrap">
+  <h2>Figures of the paper</h2>
+  <p class="mute">Drawn by <code>code/figures.py</code> from the reference records and regenerated by the verification.</p>
+  <div class="gal" id="gal" tabindex="0" aria-label="Figures, scroll sideways">
+    <figure class="fig"><img src="figures/figure1_problem_federation.png" alt="Recorded evidence decides between reuse and recomputation; federation connects independently governed repositories" loading="lazy"><figcaption><b>Figure 1.</b> Why recorded evidence matters, and how federation provides it.</figcaption></figure>
+    <figure class="fig"><img src="figures/figure2_cross_asset_contract.png" alt="Open Wiener–Hammerstein lineage from measured data to an identified model and its test result" loading="lazy"><figcaption><b>Figure 2.</b> Linking data, runs, models and results keeps a benchmark score interpretable.</figcaption></figure>
+    <figure class="fig"><img src="figures/figure3_metadata_readiness.png" alt="Physical systems of the six audited cases and the assessments stored in their records" loading="lazy"><figcaption><b>Figure 3.</b> The six audited records describe their systems; none fully documents fidelity and uncertainty for the reuse task.</figcaption></figure>
+    <figure class="fig"><img src="figures/figure4_three_valued_query.png" alt="The same interval leads to different search outcomes depending on what it represents" loading="lazy"><figcaption><b>Figure 4.</b> The same interval supports different conclusions depending on what it represents.</figcaption></figure>
+    <figure class="fig"><img src="figures/figure5_surrogate_lineage.png" alt="Burgers surrogates: training envelopes, error by Reynolds number and validation statistics" loading="lazy"><figcaption><b>Figure 5.</b> Training coverage does not establish predictive accuracy.</figcaption></figure>
+  </div>
+  <div class="gnav"><button type="button" id="prev" aria-label="Previous figure">←</button><button type="button" id="next" aria-label="Next figure">→</button></div>
+</div></section>
+
+<style>
+.rep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.code{position:relative;background:#0a1215;border:1px solid var(--line);border-radius:14px}
+.code pre{margin:0;padding:52px 22px 20px;font-size:14.5px;line-height:1.7;color:#d8e6ea}
+.code .c{color:#7f98a3}
+.copy{position:absolute;top:10px;right:10px;min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px "IBM Plex Sans",sans-serif;cursor:pointer}
+.vers{width:100%;border-collapse:collapse;margin-top:8px;font-size:15.5px}
+.vers td{padding:10px 0;border-bottom:1px solid var(--line)}.vers td:last-child{text-align:right;color:var(--sky);font-family:"IBM Plex Mono",monospace;font-size:14.5px}
+@media(max-width:900px){.rep{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="reproduce"><div class="wrap rep">
+  <div>
+    <h2>Every number regenerates from one command</h2>
+    <p class="mute">Reviewer mode rebuilds the records, queries, federation runs, RO-Crate export, Burgers lineage, figures and tables, runs the test suite and checks every number printed in the paper against the regenerated outputs. It takes about two and a half minutes. The two Wiener–Hammerstein steps need the benchmark file, which is fetched by the official loader and not redistributed.</p>
+    <table class="vers"><tbody>
+      <tr><td>Engineering application profile</td><td>0.8.0</td></tr>
+      <tr><td>Level 1 interface</td><td>0.6.0</td></tr>
+      <tr><td>Competency queries</td><td>cq-v0.6 (CQ1–CQ8)</td></tr>
+      <tr><td>Pilot protocol</td><td>0.5 draft</td></tr>
+      <tr><td>Python</td><td>3.11 or later</td></tr>
+    </tbody></table>
+  </div>
+  <div class="code"><button class="copy" type="button" data-copy="cmd">Copy</button><pre id="cmd"><span class="c"># get the code and the locked environment</span>
+git clone https://github.com/americocunhajr/FederatedCSE.git
+cd FederatedCSE
+python3 -m venv .venv
+.venv/bin/pip install -r code/requirements.lock
+
+<span class="c"># rerun everything whose inputs are in the repository</span>
+cd code
+../.venv/bin/python verify_release.py --mode reviewer</pre></div>
+</div></section>
+
+<style>
+.call{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.soc{display:flex;flex-wrap:wrap;gap:8px}.soc span{padding:8px 12px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-weight:500;font-size:15px}
+.soc span.d{border-color:#2b4d5c;color:#9fd6f5}
+@media(max-width:900px){.call{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="societies"><div class="wrap call">
+  <div>
+    <h2>A federation needs neutral ground</h2>
+    <p class="lead">It will not grow out of one laboratory or one funding cycle. Scientific societies convene the communities that produce computational assets, run the meetings and journals where benchmarks appear, and shape how scientific work is credited.</p>
+    <p class="mute">The paper invites them to open a joint discussion, with repositories, journals and funders, on whether and how such a federation should be built. A working group could keep a central website that registers repositories whose adapters pass the federation's conformance tests and publishes the current specification with its test suite, as OPTIMADE lists its providers. The website would describe repositories and hold no data.</p>
+  </div>
+  <div class="soc" aria-label="Societies and organizations named in the paper"><span>SIAM</span><span>IACM</span><span>ECCOMAS</span><span>IEEE</span><span>ASME</span><span>GAMM</span><span>EUROMECH</span><span>IUTAM</span><span>NAFEMS</span><span>USACM</span><span>ABCM</span><span>ABMEC</span><span>SBMAC</span><span class="d">CODATA</span><span class="d">Research Data Alliance</span></div>
+</div></section>
+
+<style>
+.citegrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,48px);align-items:start}
+@media(max-width:900px){.citegrid{grid-template-columns:minmax(0,1fr)}}
+.bib .bt{color:#e58fc4;font-weight:500}.bib .bk{color:#56b4e9;font-weight:500}.bib .bf{color:#f0b04a}
+.bib .bp{color:#6f8a95}.bib .bv{color:#e8f0f2}.bib .bn{color:#9ad8b6}.bib .bu{color:#8fd0f3;text-decoration:underline;text-decoration-color:#2f5b6e}
+</style>
+<section class="band" id="cite"><div class="wrap citegrid">
+  <div>
+    <h2>Cite</h2>
+    <p>A. Cunha Jr, <i>Federated computational assets as basic infrastructure for data-driven science and engineering</i>, submitted to <i>Data-Centric Engineering</i>, 2026.</p>
+    <p class="mute">Please cite the paper and the repository. Machine-readable metadata are in <code>CITATION.cff</code>; the paper's Data Availability Statement names the commit it used. No archived copy with a DOI exists yet.</p>
+  </div>
+  <div class="code"><button class="copy" type="button" data-copy="bib">Copy</button><pre id="bib" class="bib"><span class="bt">@misc</span><span class="bp">{</span><span class="bk">CunhaJr2026FederatedCSE</span>,
+   <span class="bf">author</span>       <span class="bp">=</span> <span class="bp">{</span><span class="bv">A. {Cunha~Jr}</span><span class="bp">}</span>,
+   <span class="bf">title</span>        <span class="bp">=</span> <span class="bp">{</span><span class="bv">{FederatedCSE}: Federated Computational Assets
+                   for Data-Driven Science and Engineering</span><span class="bp">}</span>,
+   <span class="bf">year</span>         <span class="bp">=</span> <span class="bp">{</span><span class="bn">2026</span><span class="bp">}</span>,
+   <span class="bf">howpublished</span> <span class="bp">=</span> <span class="bp">{</span><span class="bv">GitHub repository</span><span class="bp">}</span>,
+   <span class="bf">url</span>          <span class="bp">=</span> <span class="bp">{</span><span class="bu">https://github.com/americocunhajr/FederatedCSE</span><span class="bp">}</span>,
+<span class="bp">}</span></pre></div>
+</div></section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,3vw,40px);margin-top:26px}
+.pgrid h3{font-size:15px;color:var(--sky);margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.tile{margin:0;display:flex;flex-direction:column;gap:8px}
+.tile a,.tile div.lg{display:flex;align-items:center;justify-content:center;height:100px;padding:12px 14px;background:#fff;border-radius:12px;border:1px solid #d9e2e5;overflow:hidden}
+.tile img{display:block;width:auto;height:auto;max-width:100%;max-height:76px}
+.tile figcaption{font-size:13.5px;line-height:1.4;color:var(--mute)}
+.tile figcaption b{color:var(--ink);font-weight:500;display:block}
+.tile .txt{color:#14303d;font-weight:700;font-size:19px;letter-spacing:.02em}
+@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band alt" id="support"><div class="wrap">
+  <h2>Institutions, funding and license</h2>
+  <div class="pgrid">
+    <div><h3>Institutions</h3><div class="tiles">
+      <figure class="tile"><a href="https://www.gov.br/lncc/"><img src="logo/partners/lncc.png" alt="National Laboratory for Scientific Computing (LNCC)"></a><figcaption>Petrópolis, RJ, Brazil</figcaption></figure>
+      <figure class="tile"><a href="https://www.uerj.br/"><img src="logo/partners/uerj.png" alt="Rio de Janeiro State University (UERJ)"></a><figcaption>Rio de Janeiro, RJ, Brazil</figcaption></figure>
+    </div></div>
+    <div><h3>Funding</h3><div class="tiles">
+      <figure class="tile"><div class="lg"><img src="logo/partners/cnpq.png" alt="CNPq"></div><figcaption><b>CNPq</b>grant 303324/2026-0</figcaption></figure>
+      <figure class="tile"><div class="lg"><img src="logo/partners/faperj.png" alt="FAPERJ"></div><figcaption><b>FAPERJ</b>grant 204.477/2024</figcaption></figure>
+      <figure class="tile"><div class="lg"><img src="logo/partners/capes.png" alt="CAPES"></div><figcaption><b>CAPES</b>Finance Code 001</figcaption></figure>
+      <figure class="tile"><div class="lg"><img src="logo/partners/inct-eie.png" alt="INCT-EIE"></div><figcaption><b>INCT-EIE</b>funded by CNPq, grant 406148/2022-8</figcaption></figure>
+      <figure class="tile"><div class="lg"><span class="txt">FAPEMIG</span></div><figcaption><b>FAPEMIG</b>Minas Gerais State Research Support Foundation</figcaption></figure>
+    </div></div>
+    <div><h3>License</h3><div class="tiles">
+      <figure class="tile"><a href="https://github.com/americocunhajr/FederatedCSE/blob/main/LICENSE"><img src="logo/partners/mit.png" alt="MIT License"></a><figcaption><b>Code</b>MIT License</figcaption></figure>
+      <figure class="tile"><a href="https://creativecommons.org/licenses/by/4.0/"><img src="logo/partners/cc-by.svg" alt="Creative Commons Attribution 4.0"></a><figcaption><b>Records, documentation, figures</b>CC BY 4.0</figcaption></figure>
+    </div><p class="mute" style="font-size:14px;margin-top:12px">Third-party data keep their original terms (<code>THIRD_PARTY.md</code>).</p></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:#0a1215;border-top:1px solid var(--line)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px}
+.fgrid h3{font-size:15px;color:var(--sky);margin-bottom:10px}
+.fgrid p,.fgrid li{color:var(--mute);font-size:15px;margin:0 0 6px}
+.fgrid ul{list-style:none;padding:0;margin:0}
+.fbrand img{width:min(100%,300px);height:auto;display:block;margin-bottom:12px}
+.fine{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:#7f98a3;max-width:none}
+</style>
+<footer class="band"><div class="wrap">
+  <div class="fgrid">
+    <div class="fbrand"><img src="logo/federatedcse-logo-dark-bg.svg" alt="FederatedCSE"><p>Open companion of the position paper, with every script needed to regenerate its numbers, tables and figures.</p></div>
+    <div><h3>Author</h3><p>Americo Cunha Jr</p><p>Contact: americo@lncc.br</p></div>
+    <div><h3>Repository</h3><p><a href="https://github.com/americocunhajr/FederatedCSE">github.com/americocunhajr/FederatedCSE</a></p><p>Supplement used by the paper: commit <a href="https://github.com/americocunhajr/FederatedCSE/tree/48d927f17d20c1ffea7913e8615c754fbbf8dc84"><code>48d927f</code></a></p></div>
+  </div>
+  <p class="fine">The audited records are the author's annotations of public sources and certify neither the data, the physics nor any licence. The federation runs as local services on one machine; interoperability between independent institutional services is the subject of the proposed pilot.</p>
+</div></footer>
+
+<script>
+{
+  const aspects=[["Data origin","Simulated, measured in a laboratory, field-monitored, hybrid or synthetic?"],["System","Which governing model or physical test setup produced it?"],["Domain of definition","Which space, time interval, parameters and dimensionality?"],["Discretization or sampling","Which mesh and time step, or sampling rate, sensors and locations?"],["Forcing","Which initial and boundary conditions, loads or excitation?"],["Quantities","Which variables, quantity kinds and units?"],["Fidelity and uncertainty","Which resolution, noise, calibration and quantified uncertainty?"],["Regime and parameter domain","Which dimensionless groups or operating ranges apply?"],["Volume and format","How large is it, and how is it represented?"],["Intended tasks","Identification, surrogate training or validation?"]];
+  document.getElementById("aspects").innerHTML=aspects.map(([a,q])=>`<div class="asp"><b>${a}</b><span>${q}</span></div>`).join("");
+  const S="#56b4e9",E="#e69f00",F="#cc79a7";
+  const cases=[["JHTDB",S,"Simulation","Smooth-wall channel-flow DNS at Re_τ ≈ 1000. A fidelity statement computed from the 800 published Re_τ samples gives a time mean of 999.35 with standard uncertainty 0.28."],["TOP",S,"Simulation","Two-dimensional SIMP topology-optimization histories under varied loads and supports. Generator files document the settings; no reuse terms are stated."],["BistableX",E,"Laboratory","Experimental component of release v1.0.0 for a magnetically coupled piezoelectric harvester. The conversion implied for channel X3 is recorded as unknown."],["Wiener–Hammerstein",E,"Laboratory","Benchmark measurement of a nonlinear circuit: 100,000 estimation and 78,800 test samples. No data licence is stated and no checksum is published."],["ESM",F,"Field monitoring","One processed strong-motion acceleration record, event IT-2012-0008 at station NVL, band-pass 0.04–30 Hz, a candidate for validating ground-motion simulations."],["Real Vibrations",F,"Field monitoring","Record rv-000145, hood acceleration of a car idling at 700 rpm, sampled at 20 kHz. Audited from the public record pages; the signal was not downloaded, as its policy forbids redistribution without written authorization."]];
+  document.getElementById("caselist").innerHTML=cases.map(([n,c,o,t])=>`<div class="case" style="--c:${c}"><h3>${n}</h3><div class="o">${o}</div><p>${t.replace(/Re_τ/g,"Re<sub>τ</sub>")}</p></div>`).join("");
+  const gal=document.getElementById("gal");
+  const step=d=>{const f=gal.querySelector(".fig");const w=f?f.getBoundingClientRect().width+18:600;gal.scrollBy({left:d*w,behavior:"smooth"})};
+  document.getElementById("prev").addEventListener("click",()=>step(-1));
+  document.getElementById("next").addEventListener("click",()=>step(1));
+  gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();step(1)}if(e.key==="ArrowLeft"){e.preventDefault();step(-1)}});
+  document.querySelectorAll(".copy").forEach(b=>b.addEventListener("click",async()=>{
+    const t=document.getElementById(b.dataset.copy).innerText;
+    try{await navigator.clipboard.writeText(t);b.textContent="Copied"}catch(err){b.textContent="Select and copy"}
+    setTimeout(()=>{b.textContent="Copy"},1800);
+  }));
+}
+</script>
+</body>
+</html>
