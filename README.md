@@ -343,7 +343,13 @@ The code in **FederatedCSE** is released under the MIT license; see the LICENSE 
 
 <img src="logo/faperj.png" width="20%"> &nbsp; &nbsp; <img src="logo/cnpq.png" width="20%"> &nbsp; &nbsp; <img src="logo/capes.png" width="10%"> &nbsp; &nbsp; <img src="logo/logo_inct-eie.png" width="10%">
 
-This work was also supported by the National Institute of Science and Technology – Smart Structures in Engineering (INCT-EIE), funded by CNPq under grant 406148/2022-8, and by the Minas Gerais State Research Support Foundation (FAPEMIG).
+This work was supported by:
+
+- Brazilian National Council for Scientific and Technological Development (CNPq), grant 303324/2026-0;
+- Carlos Chagas Filho Research Foundation of Rio de Janeiro State (FAPERJ), grant 204.477/2024;
+- Coordination for the Improvement of Higher Education Personnel (CAPES), Finance Code 001;
+- National Institute of Science and Technology – Smart Structures in Engineering (INCT-EIE), funded by CNPq under grant 406148/2022-8;
+- Minas Gerais State Research Support Foundation (FAPEMIG).
 
 ---
 
